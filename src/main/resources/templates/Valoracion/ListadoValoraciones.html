@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado Valoraciones</title>
+</head>
+
+<body>
+    <nav th:replace="~{/Fragments/BarraNavegacion.html::barraNavegacion}"></nav>
+    <br>
+
+    <h1>Listado Valoraciones</h1>
+    <br>
+    <br>
+
+
+    <table class="table">
+        <thead>
+            <th>Id</th>
+            <th>Usuario</th>
+            <th>Título</th>
+            <th>Puntuación</th>
+            <th>Comentario</th>
+            <th>Borrar</th>
+        </thead>
+        <tbody>
+            <tr th:each=" valoracion : ${listadoValoraciones}">
+                <td th:text="${valoracion.idValoracion}">id</td>
+                <td th:text="${valoracion.usuario.nombreUsuario}">Nombre</td>
+                <th th:text="${valoracion.libro.titulo}">Titulo</th>
+                <td th:text="${valoracion.puntuacion}">Puntuación</td>
+                <td th:text="${valoracion.comentario}">Comentario</td>
+                <td> <a class="btn btn-danger"
+                        th:href="@{/valoracion/borrarValoracion/{id} (id=${valoracion.idValoracion})}"
+                        text="Borrar">Borrar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <table class="table d-flex align-items-center gap-2 mb-3">
+        <td><a class="btn btn-primary" th:href="@{/valoracion/nuevaValoracion}">Alta Valoración</a></td>
+    </table>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+        </script>
+
+</body>
+
+</html>

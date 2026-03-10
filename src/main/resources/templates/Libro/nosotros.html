@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <title>Home</title>
+</head>
+
+<body>
+   <nav th:replace="~{/Fragments/BarraNavegacion.html::barraNavegacion}"></nav>
+  
+  <div class="container d-flex align-items-center flex-column">
+    <img src="../images/nosotros.jpg" class="img-fluid" alt="..">
+  </div>
+  <br>
+
+  <div class="container-fluid">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+      <p class="col-4 mb-0 text-body-secondary">©<span th:text="${fecha}"></span></p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
